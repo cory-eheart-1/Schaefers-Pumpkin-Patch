@@ -1,15 +1,201 @@
 <!DOCTYPE html>
-<html>
+<html class="relative">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
-  <title>replit</title>
+  <title>Schaefers Pumpkin Patch</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <link href="style.css" rel="stylesheet" type="text/css" />
 </head>
 
-<body>
-  Hello world
+<body class="h-full">
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous"
+    src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v23.0"></script>
+
+
+  <!-- Mobile Intro Card -->
+  <section id="intro_card_mobile"
+    class="text-white bg-[url('./include/img/banner-image.webp')] h-[40%] bg-no-repeat bg-cover bg-center md:hidden">
+    <div class="h-full w-full flex flex-col justify-center items-center backdrop-blur-[1.5px] bg-black bg-opacity-25">
+      <h1 class="text-3xl font-bold drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,1)]">Schaefers Pumpkin Patch</h1>
+      <h2 class="text-xl font-semibold drop-shadow-[0_0.8px_0.8px_rgba(0,0,0,0.8)]">Located in Mayflower, AR</h2>
+    </div>
+  </section>
+  <!-- Desktop Intro Card -->
+  <section id="intro_card_desktop"
+    class="hidden md:block bg-[url('./include/img/banner-image.webp')] h-[30%] bg-no-repeat bg-cover bg-center">
+    <div class="backdrop-blur-[1.5px] w-full h-full flex flex-col justify-center items-center bg-black bg-opacity-25">
+      <h1 class="text-5xl font-bold text-white drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,1)] py-2">
+        Schaefers
+        Pumpkin Patch
+      </h1>
+      <h2 class="text-2xl font-semibold text-white drop-shadow-[0_0.8px_0.8px_rgba(0,0,0,0.8)] pb-2 italic">
+        Located in
+        Mayflower, AR</h2>
+    </div>
+  </section>
+
+  <!-- Navigation -->
+  <nav
+    class="px-4 py-3 absolute left-0 top-0 max-w-full md:static md:bg-[#F7F5E7] md:border-b-[0.5px] md:border-opacity-25 md:border-gray-700">
+    <div class="w-full mx-auto flex items-center justify-between">
+      <div class="md:hidden text-white w-full" x-data="{open: false}">
+        <button @click="open = !open" class="text-black focus:outline-none">
+          <svg x-show="!open" xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg x-show="open" xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <div x-show="open" class="absolute left-0 right-0 bg-white mt-2 py-2 shadow-md z-10 w-[250px] text-lg">
+          <a href="./" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Home</a>
+          <a href="./pumpkin-patch-directions/" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Pumpkin Patch
+            Directions</a>
+          <a href="./activites-and-prices/" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Activites and
+            Prices</a>
+          <a href="./contact/" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Contact</a>
+        </div>
+      </div>
+      <div class="hidden md:flex w-full flex justify-around px-4 py-1 max-w-[1000px] mx-auto text-md text-black">
+        <a href="./" class="hover:underline hover:text-gray-800 hover:underline-offset-4">Home</a>
+        <a href="./pumpkin-patch-directions/"
+          class="hover:underline hover:text-gray-800 hover:underline-offset-4">Pumpkin Patch Directions</a>
+        <a href="./activites-and-prices/"
+          class="hover:underline hover:text-gray-800 hover:underline-offset-4">Activities and Prices</a>
+        <a href="./contact/" class="hover:underline hover:text-gray-800 hover:underline-offset-4">Contact</a>
+      </div>
+    </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Hours -->
+  <section id="hours_mobile" class="bg-[#F7F5E7] h-fit p-4 py-6 md:hidden">
+    <div class="flex flex-col justify-center items-center h-full">
+      <h2 class="underline text-2xl font-semibold text-gray-900 pb-6">2025 Season Schedule</h2>
+      <h3 class="text-xl text-black pb-6">September 28 - November 3</h3>
+    </div>
+    <div
+      class="flex flex-col justify-around items-center w-[90%] mx-auto md:hidden border-t-[0.5px] border-opacity-25 border-gray-700">
+      <table class="w-full border-separate border-spacing-x-2 border-spacing-y-2 text-md pt-6">
+        <tr>
+          <th>Day(s)</th>
+          <th>Hours</th>
+        </tr>
+        <tr>
+          <td class="text-left">Monday - Saturday<span class="text-[#FF0F0F] inline">*</span></td>
+          <td class="text-right">9:00 AM - 7:00 PM</td>
+        </tr>
+        <tr>
+          <td class="text-left">Sunday</td>
+          <td class="text-right">1:00 PM - 6:00 PM</td>
+        </tr>
+      </table>
+      <p class="text-sm text-center">
+        <span class="text-[#FF0F0F] inline">*</span>It is recommended on weekdays to visit the park after 1 PM, as 9 AM
+        to 12 PM is typically reserved for schools.
+      </p>
+    </div>
+  </section>
+  <!-- Desktop Hours -->
+  <section id="hours_desktop" class="hidden md:block">
+    Testing Hours
+  </section>
+
+  <!-- Mobile About -->
+  <section id="about_mobile"
+    class="bg-[url('./include/img/pumpkin-background-mobile.jpg')] bg-no-repeat bg-cover bg-center md:hidden">
+    <div
+      class="h-fit text-xl p-6 text-justify flex flex-col backdrop-blur-[1.5px] text-white bg-black bg-opacity-50 drop-shadow-[0_0.8px_0.8px_rgba(0,0,0,0.8)]">
+      <p class="pb-4 w-full">Join us for our 26th year of
+        hayrides, pumpkins, and—<span class="italic">most
+          importantly</span>—family fun! We are open every day to
+        the public: schools, daycares, families, churches, businesses, birthday parties, and more. Drive out to the
+        country, take a hayride to the pumpkin patch, and pick your own special pumpkin straight from the vine.</p>
+      <a href="/activites-and-prices/" class="rounded-md p-4 w-fit bg-[#5f9243] mx-auto font-semibold">Activites
+        & Prices</a>
+    </div>
+  </section>
+  <!-- Desktop About -->
+  <section id="about_desktop" class="hidden md:block">Testing About</section>
+
+  <!-- Mobile Facebook -->
+  <section id="facebook_mobile" class="h-fit flex flex-col justify-center items-center bg-[#F7F5E7] md:hidden">
+    <div class="flex justify-center items-center py-6">
+      <h2 class="text-xl font-semibold text-gray-900">Follow us on Facebook!</h2>
+    </div>
+    <div class="fb-page" data-href="https://www.facebook.com/SchaefersAndCollinsPumpkinPatch" data-tabs=""
+      data-width="350" data-height="70" data-small-header="false" data-adapt-container-width="true"
+      data-hide-cover="false" data-show-facepile="false">
+      <blockquote cite="https://www.facebook.com/SchaefersAndCollinsPumpkinPatch" class="fb-xfbml-parse-ignore">
+        Schaefers and Collins Pumpkin Patch
+      </blockquote>
+    </div>
+  </section>
+  <!-- Desktop Facebook -->
+  <section id="facebook_desktop" class="hidden md:block">Testing Facebook</section>
+
+  <!-- Mobile Restrictions -->
+  <section id="restrictions_mobile" class="w-full h-fit bg-[#F7F5E7] md:hidden">
+    <div class="h-fit text-xl text-justify">
+      <p class="w-full text-center text-2xl font-semibold py-6 pb-4">Restrictions</p>
+      <ul class="w-fit text-semibold text-[16px] mx-auto text-center underline text-gray-800 pb-6">
+        <li>No Pets</li>
+        <li>No Guns or Weapons on Our Premises</li>
+        <li>Smoking Only Allowed in the Parking Lot</li>
+      </ul>
+    </div>
+  </section>
+  <!-- Desktop Restrictions -->
+  <section id="restrictions_desktop" class="hidden md:block">Testing Restrictions</section>
+
+  <!-- Mobile Footer -->
+  <section id="footer_mobile"
+    class="w-full h-fit bg-[url('./include/img/footer-background-mobile.jpg')] bg-no-repeat bg-cover bg-center md:hidden">
+    <div class="bg-black bg-opacity-50 backdrop-blur-[1.5px] text-white drop-shadow-[0_0.8px_0.8px_rgba(0,0,0,0.8)]">
+      <div class="h-fit flex flex-col w-full mx-auto">
+        <p class="w-full text-center text-2xl font-semibold pt-6 pb-4">We look forward to seeing you!</p>
+        <div class=" flex items-center justify-center w-full py-2">
+          <svg xmlns=" http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-12 w-[40%]">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z" />
+          </svg>
+          <a href="https://www.google.com/maps/place/864 Lollie Rd, Mayflower, AR 72106" class="w-[60%]">
+            <ul class="underline">
+              <li>864 Lollie Road</li>
+              <li>Mayflower, AR 72106</li>
+            </ul>
+          </a>
+        </div>
+        <div class="flex items-center justify-evenly w-full pb-2">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-12 w-[40%]">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+          </svg>
+          <ul class="w-[60%] underline">
+            <li>+1 (501) 470-3127</li>
+            <li>+1 (501) 470-0014</li>
+          </ul>
+        </div>
+        <div class="flex items-center justify-evenly w-full pb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-12 w-[40%]">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+          </svg>
+          <a href=" mailto:schaefarms@cyberback.com" class="w-[60%] underline">schaefarms@cyberback.com</a>
+        </div>
+      </div>
+  </section>
+  <!-- Desktop Footer -->
+  <section id="footer_desktop" class="hidden md:block">Testing Footer</section>
   <script src="script.js"></script>
 </body>
 
